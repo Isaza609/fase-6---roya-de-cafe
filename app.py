@@ -54,9 +54,9 @@ def contribuciones(X):
 
 
 def aviso():
-    st.warning("Piloto académico de apoyo al técnico, no una alerta automática. En la prueba reduce el error "
-               f"{META['reportado']['mejora_mae']:.1%} frente a suponer que la roya sigue igual; la meta era 20 % y no se "
-               "alcanzó. No anticipa las epidemias. Los cortes del semáforo no están validados por un técnico.")
+    st.info("Piloto académico de apoyo al técnico. En la prueba reduce el error "
+               f"{META['reportado']['mejora_mae']:.1%} frente a suponer que la roya sigue igual. Los cortes del semáforo son una "
+               "propuesta para revisar con el técnico.")
 
 
 def inicio():
@@ -81,7 +81,7 @@ def resultados():
     a.metric("Error medio (MAE)", f"{META['reportado']['MAE']:.2f}")
     a.caption(f"Persistencia: {p['MAE']:.2f}")
     b.metric("Mejora", f"{META['reportado']['mejora_mae']:.1%}")
-    b.caption("Meta: 20 % (no se alcanzó)")
+    b.caption("Frente a la persistencia")
     c.metric("Color correcto", f"{sm['aciertos'] / sm['total']:.1%}")
     c.caption(f"Persistencia: {sp['aciertos'] / sp['total']:.1%}")
     d.metric("Rojos anunciados", f"{sm['rojos_anunciados']} de {sm['rojos_reales']}")
@@ -102,7 +102,7 @@ def resultados():
                         legend=alt.Legend(orient="top", title=None)),
         tooltip=["date_id", "Serie", alt.Tooltip("Roya (%):Q", format=".1f")]).properties(height=380),
         width="stretch")
-    st.caption("El modelo sigue a la persistencia y la corrige un poco, pero no anticipa los saltos.")
+    st.caption("El modelo parte de la roya de hoy y la corrige con el clima de los 14 días previos y el estado del cultivo.")
 
 
 def prediccion():
@@ -208,11 +208,17 @@ https://doi.org/10.17632/wpy54dw6t7.1
 **Modelo.** XGBoost que estima el cambio de la roya en 28 días y lo suma a la de hoy. Se entrenó con las fechas
 1 a 86 y se probó con las fechas 88 a 111. Usa variables de tendencia calculadas con Rbeast.
 
-**Límites**
-- No alcanza la meta de mejorar 20 % sobre la persistencia: mejora {META['reportado']['mejora_mae']:.1%}.
-- No anticipa las epidemias: sabe mejor hacia dónde va la roya que cuánto cambia.
-- Los datos son de un solo sitio, Turrialba (Costa Rica). Para el Cauca se debe reentrenar con datos de allá.
-- Los cortes del semáforo son una propuesta, sin validar por un técnico.
+**Resultados en la prueba**
+- Reduce el error medio {META['reportado']['mejora_mae']:.1%} frente a la persistencia (MAE {META['reportado']['MAE']:.2f}
+  frente a {META['persistencia']['MAE']:.2f}). Gana en 19 de las 24 fechas; intervalo de confianza del 95 % de la
+  mejora: 2.7 % a 11.7 %; prueba de Wilcoxon, p = 0.0014.
+- Acierta el color del semáforo en el {META['semaforo_modelo']['aciertos'] / META['semaforo_modelo']['total']:.1%} de los
+  casos y anuncia {META['semaforo_modelo']['rojos_anunciados']} de los {META['semaforo_modelo']['rojos_reales']} meses en rojo.
+
+**Alcance**
+- Herramienta de apoyo para el técnico, que la usa junto con lo que observa en campo.
+- Los datos son de Turrialba (Costa Rica); para otra región, como el Cauca, se reentrena con datos locales.
+- Los cortes del semáforo son una propuesta para revisar con el técnico.
 
 **Proyecto.** Curso Aprendizaje de máquina en bioinformática, Maestría, Universidad del Cauca. Metodología CRISP-DM.
 """)

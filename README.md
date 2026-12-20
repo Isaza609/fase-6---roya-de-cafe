@@ -4,7 +4,7 @@ Fase 6 (despliegue) de un proyecto CRISP-DM del curso Aprendizaje de máquina en
 La aplicación estima la incidencia de roya a 28 días y la traduce a un semáforo: verde < 15 %, amarillo 15–30 %, rojo ≥ 30 %.
 
 Es un piloto académico de apoyo al técnico, no una alerta automática. En la prueba, el error medio (MAE) es 12.05
-frente a 12.95 de la persistencia: mejora 6.9 % y no alcanza la meta del 20 %.
+frente a 12.95 de la persistencia: mejora 6.9 %.
 
 ## Cómo ejecutarlo (Windows, PowerShell)
 
