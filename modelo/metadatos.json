@@ -1,0 +1,226 @@
+{
+  "entradas": [
+    "cCLRI",
+    "b_tendencia",
+    "b_desvio",
+    "b_pendiente",
+    "tMin4-1",
+    "tAvg4-1",
+    "hGrowth",
+    "b_cp_reciente",
+    "shade",
+    "tMax6-3",
+    "tMax14-11",
+    "tAvg8-5",
+    "tMin9-6",
+    "tAvg13-10",
+    "hAvg8-5",
+    "hMin5-2",
+    "hMin14-11",
+    "tMax9-6",
+    "tMin14-11",
+    "management",
+    "hAvg13-10",
+    "pre4-1",
+    "pre12-9",
+    "hMin10-7",
+    "tAmp7-4",
+    "rDay9-6",
+    "pre9-6",
+    "rDay7-4",
+    "rDay11-8",
+    "tAmp9-6",
+    "pre6-3",
+    "rDay13-10",
+    "pre10-7",
+    "rDay5-2",
+    "tAmp12-9"
+  ],
+  "hiperparametros": {
+    "n_estimators": 500,
+    "max_depth": 13,
+    "learning_rate": 0.001,
+    "subsample": 0.95,
+    "colsample_bytree": 0.7
+  },
+  "semilla": 42,
+  "rango_entrenamiento": {
+    "cCLRI": [
+      0.75,
+      86.44
+    ],
+    "b_tendencia": [
+      1.19,
+      75.88421630859375
+    ],
+    "b_desvio": [
+      -33.12650436401367,
+      64.71971282958984
+    ],
+    "b_pendiente": [
+      -14.20621395111084,
+      17.910839080810547
+    ],
+    "tMin4-1": [
+      14.7,
+      20.8
+    ],
+    "tAvg4-1": [
+      19.07,
+      23.85
+    ],
+    "hGrowth": [
+      0.0,
+      1.0
+    ],
+    "b_cp_reciente": [
+      0.0,
+      1.0
+    ],
+    "shade": [
+      0.0,
+      1.0
+    ],
+    "tMax6-3": [
+      22.67,
+      31.45
+    ],
+    "tMax14-11": [
+      20.88,
+      31.45
+    ],
+    "tAvg8-5": [
+      18.9,
+      24.38
+    ],
+    "tMin9-6": [
+      14.62,
+      20.8
+    ],
+    "tAvg13-10": [
+      18.35,
+      24.4
+    ],
+    "hAvg8-5": [
+      82.42,
+      96.77
+    ],
+    "hMin5-2": [
+      52.75,
+      92.5
+    ],
+    "hMin14-11": [
+      47.75,
+      94.75
+    ],
+    "tMax9-6": [
+      23.78,
+      31.35
+    ],
+    "tMin14-11": [
+      13.85,
+      20.32
+    ],
+    "management": [
+      0.0,
+      1.0
+    ],
+    "hAvg13-10": [
+      77.62,
+      98.06
+    ],
+    "pre4-1": [
+      0.0,
+      57.2
+    ],
+    "pre12-9": [
+      0.0,
+      73.32
+    ],
+    "hMin10-7": [
+      53.0,
+      91.5
+    ],
+    "tAmp7-4": [
+      4.65,
+      14.05
+    ],
+    "rDay9-6": [
+      0.0,
+      4.0
+    ],
+    "pre9-6": [
+      0.0,
+      33.3
+    ],
+    "rDay7-4": [
+      0.0,
+      4.0
+    ],
+    "rDay11-8": [
+      0.0,
+      4.0
+    ],
+    "tAmp9-6": [
+      4.78,
+      13.45
+    ],
+    "pre6-3": [
+      0.0,
+      81.1
+    ],
+    "rDay13-10": [
+      0.0,
+      4.0
+    ],
+    "pre10-7": [
+      0.0,
+      34.17
+    ],
+    "rDay5-2": [
+      0.0,
+      4.0
+    ],
+    "tAmp12-9": [
+      3.3,
+      12.82
+    ]
+  },
+  "reportado": {
+    "MAE": 12.05,
+    "RMSE": 16.4,
+    "mejora_mae": 0.069
+  },
+  "modelo": {
+    "MAE": 12.003426187168808,
+    "RMSE": 16.341935521922245,
+    "R2": 0.3752562411636232
+  },
+  "persistencia": {
+    "MAE": 12.946666666666667,
+    "RMSE": 17.22366667553689,
+    "R2": 0.3060212613522423
+  },
+  "mejora_mae": 0.07285585577995823,
+  "semaforo_modelo": {
+    "aciertos": 68,
+    "total": 96,
+    "rojos_reales": 57,
+    "rojos_anunciados": 46,
+    "falsas_alarmas_rojas": 12
+  },
+  "semaforo_persistencia": {
+    "aciertos": 62,
+    "total": 96,
+    "rojos_reales": 57,
+    "rojos_anunciados": 43,
+    "falsas_alarmas_rojas": 14
+  },
+  "versiones": {
+    "sistema": "Windows",
+    "python": "3.14.11",
+    "numpy": "2.5.3",
+    "pandas": "3.1.1",
+    "xgboost": "3.4.1"
+  }
+}
