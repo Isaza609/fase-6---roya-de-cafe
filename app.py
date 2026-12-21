@@ -90,7 +90,9 @@ def resultados():
                f"aplicación se reentrenó en {META['versiones']['sistema']} con los mismos datos y parámetros, y da "
                f"{m['MAE']:.2f} puntos ({META['mejora_mae']:.1%}). Los colores coinciden con los reportados.")
 
-    trt = st.selectbox("Tratamiento (luz · manejo)", sorted(CASOS["trt"].unique()))
+    trts = sorted(CASOS["trt"].unique())
+    trt = st.selectbox("Tratamiento (luz · manejo)", trts,
+                       index=trts.index("Sombra · alto") if "Sombra · alto" in trts else 0)
     g = CASOS[CASOS["trt"] == trt].rename(columns={"real": "Roya medida", "prediccion": "Modelo",
                                                    "cCLRI": "Persistencia"})
     largo = g.melt("date_id", ["Roya medida", "Modelo", "Persistencia"], "Serie", "Roya (%)")
@@ -105,13 +107,21 @@ def resultados():
     st.caption("El modelo parte de la roya de hoy y la corrige con el clima de los 14 días previos y el estado del cultivo.")
 
 
+# Caso que abre la página: hoy amarillo, el modelo anuncia rojo y lo medido fue rojo.
+CASO_INICIAL = (109, "Sombra · alto")
+
+
 def prediccion():
     st.title("Predicción de un caso")
     st.write("Se parte de una medición real del periodo de prueba, porque el modelo usa 35 entradas. Después se "
              "pueden cambiar las principales para ver cómo responde.")
     a, b = st.columns(2)
-    fecha = a.selectbox("Fecha de medición (orden en la serie)", sorted(CASOS["date_id"].unique()))
-    trt = b.selectbox("Tratamiento (luz · manejo)", sorted(CASOS.loc[CASOS["date_id"] == fecha, "trt"]))
+    fechas = sorted(CASOS["date_id"].unique())
+    fecha = a.selectbox("Fecha de medición (orden en la serie)", fechas,
+                        index=fechas.index(CASO_INICIAL[0]) if CASO_INICIAL[0] in fechas else 0)
+    trts = sorted(CASOS.loc[CASOS["date_id"] == fecha, "trt"])
+    trt = b.selectbox("Tratamiento (luz · manejo)", trts,
+                      index=trts.index(CASO_INICIAL[1]) if CASO_INICIAL[1] in trts else 0)
     caso = CASOS[(CASOS["date_id"] == fecha) & (CASOS["trt"] == trt)]
     X = caso[COLS].copy()
     hoy0 = float(X["cCLRI"].iloc[0])
